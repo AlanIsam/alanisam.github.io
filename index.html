@@ -17,6 +17,9 @@
     <meta property="og:title" content="Alan Isam | Game Developer &amp; Full-Stack Programmer">
     <meta property="og:description" content="Game dev projects, Unity 2D games, itch.io releases, and full-stack apps built with Expo, Next.js, and Supabase.">
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Changa:wght@700;800&family=Inter:wght@400;700;800&display=swap" rel="stylesheet">
     <link href="styles.css" rel="stylesheet">
 </head>
 
@@ -71,7 +74,10 @@
 
                 <!-- Hero Section -->
                 <section class="cn-hero-card">
-                    <h1 class="cn-hero-h1"><span id="element"></span></h1>
+                    <h1 class="cn-hero-h1">
+                        <span class="cn-sr-only">Hi, I'm Alan Isam. I build full-stack apps and 2D games.</span>
+                        <span id="element" aria-hidden="true">Hi, I'm <b>Alan Isam</b></span>
+                    </h1>
                     <p class="cn-hero-desc">
                         I'm <strong>Alan</strong> from Malaysia, a game developer and programmer. I split my time between Unity 2D game jams, building full-stack apps with Expo, Next.js, and Supabase deployed on Google Cloud Run, and practicing web exploitation on HackTheBox.
                     </p>
@@ -87,43 +93,19 @@
                         <span class="cn-skill-chip">Unity</span>
                     </div>
 
-                    <div class="cn-social-row">
-                        <a href="https://github.com/AlanIsam" class="cn-btn-social" aria-label="GitHub">
+                    <div class="cn-social-row" id="contact">
+                        <a href="https://github.com/AlanIsam" class="cn-btn-social">
                             <img src="./img/github.png" alt=""> GitHub
                         </a>
-                        <a href="https://my.linkedin.com/in/alan-isam-34a596262" class="cn-btn-social" aria-label="LinkedIn">
+                        <a href="https://my.linkedin.com/in/alan-isam-34a596262" class="cn-btn-social">
                             <img src="./img/linkedin.png" alt=""> LinkedIn
                         </a>
-                        <a href="https://alan0226.itch.io/" class="cn-btn-social" aria-label="itch.io">
+                        <a href="https://alan0226.itch.io/" class="cn-btn-social">
                             <img src="./img/itchio.png" alt=""> itch.io
                         </a>
-                        <a href="https://twitter.com/AlanIsamDev" class="cn-btn-social" aria-label="Twitter">
+                        <a href="https://twitter.com/AlanIsamDev" class="cn-btn-social">
                             <img src="./img/Twitter.png" alt=""> Twitter
                         </a>
-                        <a href="https://profile.hackthebox.com/profile/019d1546-71bf-71b2-b7ad-6afbb503f068" class="cn-btn-social" aria-label="HackTheBox">
-                            <img src="./img/htb-icon.png" alt=""> HackTheBox
-                        </a>
-                    </div>
-                </section>
-
-                <!-- Cybersecurity Section -->
-                <section id="security">
-                    <div class="cn-section-head">
-                        <h2 class="cn-section-title">CYBERSECURITY</h2>
-                        <div class="cn-section-line"></div>
-                    </div>
-
-                    <div class="cn-htb-box">
-                        <div class="cn-htb-info">
-                            <div class="cn-htb-icon">
-                                <img src="./img/htb-icon.png" alt="HackTheBox">
-                            </div>
-                            <div class="cn-htb-text">
-                                <h3>HackTheBox Lab Profile (@Alanis)</h3>
-                                <p>Web application security, penetration testing, privilege escalation &amp; vulnerability research.</p>
-                            </div>
-                        </div>
-                        <a href="https://profile.hackthebox.com/profile/019d1546-71bf-71b2-b7ad-6afbb503f068" class="cn-btn-action">VIEW HTB PROFILE ▶</a>
                     </div>
                 </section>
 
@@ -145,7 +127,7 @@
                                 <div class="cn-tech-row">
                                     <span>Expo</span><span>React Native</span><span>Supabase</span><span>Postgres</span>
                                 </div>
-                                <a href="randau/" class="cn-btn-action">VISIT RANDAU ▶</a>
+                                <a href="randau/" class="cn-btn-action">VISIT RANDAU</a>
                             </div>
                         </div>
 
@@ -159,7 +141,7 @@
                                 <div class="cn-tech-row">
                                     <span>PHP</span><span>Gemini API</span><span>Docker</span>
                                 </div>
-                                <a href="https://github.com/AlanIsam/GDG-hackathon" class="cn-btn-action">VIEW GITHUB ▶</a>
+                                <a href="https://github.com/AlanIsam/GDG-hackathon" class="cn-btn-action">VIEW GITHUB</a>
                             </div>
                         </div>
 
@@ -173,7 +155,7 @@
                                 <div class="cn-tech-row">
                                     <span>Next.js</span><span>Prisma</span><span>Cloud Run</span>
                                 </div>
-                                <a href="https://qr-attendance-582538673206.asia-southeast1.run.app/login" class="cn-btn-action">OPEN DEMO ▶</a>
+                                <a href="https://qr-attendance-582538673206.asia-southeast1.run.app/login" class="cn-btn-action">OPEN DEMO</a>
                             </div>
                         </div>
 
@@ -187,7 +169,7 @@
                                 <div class="cn-tech-row">
                                     <span>Next.js</span><span>Gemini API</span><span>Recharts</span>
                                 </div>
-                                <a href="https://renanganapp-582538673206.asia-southeast1.run.app/plan" class="cn-btn-action">OPEN DEMO ▶</a>
+                                <a href="https://renanganapp-582538673206.asia-southeast1.run.app/plan" class="cn-btn-action">OPEN DEMO</a>
                             </div>
                         </div>
                     </div>
@@ -262,27 +244,14 @@
                         </div>
                     </div>
                 </section>
-
-                <!-- Contact Section -->
-                <section id="contact" style="text-align: center; margin-top: 10px;">
-                    <div class="cn-section-head">
-                        <h2 class="cn-section-title" style="margin: 0 auto;">GET IN TOUCH</h2>
-                    </div>
-                    <div class="cn-social-row" style="justify-content: center; margin-top: 12px;">
-                        <a href="https://github.com/AlanIsam" class="cn-btn-social"><img src="./img/github.png" alt=""> GitHub</a>
-                        <a href="https://my.linkedin.com/in/alan-isam-34a596262" class="cn-btn-social"><img src="./img/linkedin.png" alt=""> LinkedIn</a>
-                        <a href="https://alan0226.itch.io/" class="cn-btn-social"><img src="./img/itchio.png" alt=""> itch.io</a>
-                        <a href="https://twitter.com/AlanIsamDev" class="cn-btn-social"><img src="./img/Twitter.png" alt=""> Twitter</a>
-                    </div>
-                </section>
             </div>
 
             <!-- Sidebar Column -->
             <aside class="cn-sidebar">
                 <!-- HTB Lab Status Panel Widget -->
-                <div class="cn-panel">
+                <div class="cn-panel" id="security">
                     <div class="cn-panel-head">
-                        <h4 class="cn-panel-title">HTB LAB STATUS 🛡️</h4>
+                        <h4 class="cn-panel-title">HTB LAB STATUS</h4>
                     </div>
                     <div class="cn-panel-body">
                         <div class="cn-htb-widget">
@@ -294,7 +263,7 @@
                                 </div>
                             </div>
                             <div class="cn-htb-status-badge">
-                                <span class="cn-htb-status-dot"></span> STATUS: ACTIVE LABBER
+                                STATUS: ACTIVE LABBER
                             </div>
                             <ul class="cn-htb-spec-list">
                                 <li>Web App Exploitation</li>
@@ -302,22 +271,7 @@
                                 <li>Vulnerability Research</li>
                                 <li>CTF / Box Solving</li>
                             </ul>
-                            <a href="https://profile.hackthebox.com/profile/019d1546-71bf-71b2-b7ad-6afbb503f068" class="cn-btn-action" style="width: 100%; display: block;">VIEW PROFILE ▶</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Navigation Index Menu Panel -->
-                <div class="cn-panel">
-                    <div class="cn-panel-head">
-                        <h4 class="cn-panel-title">INDEX MENU ◄►</h4>
-                    </div>
-                    <div class="cn-panel-body">
-                        <div class="cn-side-menu">
-                            <a href="#security" class="cn-side-link"><span>SECURITY LABS</span> <span class="cn-side-num">[01]</span></a>
-                            <a href="#projects" class="cn-side-link"><span>SOFTWARE APPS</span> <span class="cn-side-num">[02]</span></a>
-                            <a href="#games" class="cn-side-link"><span>UNITY GAMES</span> <span class="cn-side-num">[03]</span></a>
-                            <a href="#contact" class="cn-side-link"><span>CONTACT</span> <span class="cn-side-num">[04]</span></a>
+                            <a href="https://profile.hackthebox.com/profile/019d1546-71bf-71b2-b7ad-6afbb503f068" class="cn-btn-action" style="width: 100%; display: block;">VIEW HTB PROFILE</a>
                         </div>
                     </div>
                 </div>
@@ -325,7 +279,7 @@
                 <!-- Award Spotlight Panel -->
                 <div class="cn-panel">
                     <div class="cn-panel-head">
-                        <h4 class="cn-panel-title">AWARDS &amp; RECOGNITION 🏆</h4>
+                        <h4 class="cn-panel-title">AWARDS &amp; RECOGNITION</h4>
                     </div>
                     <div class="cn-panel-body" style="font-size: 12.5px; color: var(--cn-text-muted); display: flex; flex-direction: column; gap: 10px;">
                         <div>
@@ -334,7 +288,7 @@
                         </div>
                         <div style="border-top: 1px dashed #343d46; padding-top: 8px;">
                             <strong style="color: #fff;">Xbox Game Camp Asia 2024</strong><br>
-                            Participant &bull; <a href="https://www.credly.com/badges/023b803a-f30f-454d-977f-9b9bf605be36/public_url" target="_blank" rel="noopener noreferrer" style="color: var(--cn-yellow); font-weight: 700;">Credly Badge ▶</a>
+                            Participant &bull; <a href="https://www.credly.com/badges/023b803a-f30f-454d-977f-9b9bf605be36/public_url" target="_blank" rel="noopener noreferrer" style="color: var(--cn-yellow); font-weight: 700;">Credly Badge</a>
                         </div>
                     </div>
                 </div>
@@ -348,7 +302,7 @@
         </footer>
     </div>
 
-    <script src="https://unpkg.com/typed.js@2.0.16/dist/typed.umd.js"></script>
+    <script src="https://unpkg.com/typed.js@2.0.16/dist/typed.umd.js" integrity="sha384-cMrTlShXEGSdSFA359p+3aVUxK/R+0TAfbRZMcTlAn8yqzxEDj05QsS65nTFMMj4" crossorigin="anonymous"></script>
     <script src="app.js"></script>
 </body>
 

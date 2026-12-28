@@ -19,10 +19,9 @@
 <meta name="twitter:image" content="https://alanisam.github.io/randau/assets/og-banner.png" />
 <style>
   :root {
-    --deepest: #16191a;
     --background: #1e2321;
     --surface: #2a302d;
-    --accent: #16a34a;
+    --accent: #15803d; /* white text on it passes WCAG AA */
     --accent-bright: #22c55e;
     --text: #e6e9e7;
     --text-muted: #8a938e;
@@ -119,83 +118,6 @@
     flex-wrap: wrap;
   }
 
-  /* Phone mockup — recreates the real login screen in CSS rather than
-     embedding a raster screenshot, so it stays crisp at any size and needs
-     no extra image asset beyond the app icon. Swap in a real photo/screenshot
-     later if you'd rather — just replace this whole .phone block with an
-     <img>. */
-  .phone {
-    width: 280px;
-    height: 580px;
-    background: var(--deepest);
-    border: 10px solid #0d0f0f;
-    border-radius: 44px;
-    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
-    padding: 28px 22px;
-    flex-shrink: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .phone-notch {
-    width: 90px;
-    height: 18px;
-    background: #0d0f0f;
-    border-radius: 10px;
-    margin-bottom: 28px;
-  }
-
-  .phone img.phone-icon {
-    width: 56px;
-    height: 56px;
-    border-radius: 14px;
-    margin-bottom: 18px;
-  }
-
-  .phone h2 {
-    font-size: 20px;
-    font-weight: 700;
-    margin: 0 0 6px;
-    text-align: center;
-  }
-
-  .phone p.phone-tagline {
-    font-size: 12px;
-    color: var(--text-muted);
-    text-align: center;
-    margin: 0 0 24px;
-  }
-
-  .phone-input {
-    width: 100%;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 12px 14px;
-    font-size: 13px;
-    color: var(--text-muted);
-    margin-bottom: 10px;
-  }
-
-  .phone-button {
-    width: 100%;
-    background: var(--accent);
-    border-radius: 10px;
-    padding: 13px;
-    text-align: center;
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--white);
-    margin-top: 6px;
-  }
-
-  .phone-link {
-    font-size: 12px;
-    color: var(--accent-bright);
-    margin-top: 18px;
-  }
-
   .cta-primary,
   .cta-secondary {
     display: inline-block;
@@ -211,7 +133,12 @@
     color: var(--white);
   }
 
-  .cta-primary:hover { background: var(--accent-bright); }
+  .cta-primary:hover { background: #166534; }
+
+  a:focus-visible {
+    outline: 3px solid var(--accent-bright);
+    outline-offset: 2px;
+  }
 
   .cta-secondary {
     background: transparent;
@@ -239,19 +166,6 @@
     border: 1px solid var(--border);
     border-radius: 14px;
     padding: 24px;
-  }
-
-  .feature-card .icon {
-    width: 40px;
-    height: 40px;
-    border-radius: 10px;
-    background: rgba(34, 197, 94, 0.15);
-    color: var(--accent-bright);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 20px;
-    margin-bottom: 14px;
   }
 
   .feature-card h3 {
@@ -299,37 +213,22 @@
       </div>
       <p class="note">Free. No ads. Your messages stay yours.</p>
     </div>
-
-    <div class="phone" aria-hidden="true">
-      <div class="phone-notch"></div>
-      <img class="phone-icon" src="assets/icon.png" alt="" />
-      <h2>Welcome to Randau</h2>
-      <p class="phone-tagline">Real conversations, right when they happen.</p>
-      <div class="phone-input">Email</div>
-      <div class="phone-input">Password</div>
-      <div class="phone-button">Log In</div>
-      <div class="phone-link">Don't have an account? Register</div>
-    </div>
   </section>
 
   <section class="features" id="features">
     <div class="feature-card">
-      <div class="icon">&#9993;</div>
       <h3>Realtime messaging</h3>
       <p>Messages arrive instantly. No refreshing, no waiting.</p>
     </div>
     <div class="feature-card">
-      <div class="icon">&#128101;</div>
       <h3>Groups &amp; DMs</h3>
       <p>Start a one-on-one chat or spin up a group in seconds.</p>
     </div>
     <div class="feature-card">
-      <div class="icon">&#128312;</div>
       <h3>Online status &amp; typing</h3>
       <p>See who's around and know when they're replying.</p>
     </div>
     <div class="feature-card">
-      <div class="icon">&#128276;</div>
       <h3>Push notifications</h3>
       <p>Never miss a message, even when the app is closed.</p>
     </div>

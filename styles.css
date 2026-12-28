@@ -1,5 +1,5 @@
 /* Cartoon Network Metallic Chrome Y2K Style (With HackTheBox Sidebar Widget) */
-@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Changa:wght@600;700;800&family=Inter:wght@400;600;700;800&display=swap');
+/* Fonts load from a <link> in index.html, not @import, so they don't wait on this file. */
 
 :root {
   --cn-chrome-top: #5c6673;
@@ -9,7 +9,6 @@
   --cn-card-bg: #22282f;
   --cn-card-inner: #191e23;
   
-  --cn-blue: #0077ff;
   --cn-red: #ff1a1a;
   --cn-teal: #00b3b3;
   --cn-orange: #ff7700;
@@ -18,7 +17,7 @@
   
   --cn-text: #ffffff;
   --cn-text-muted: #abb5c0;
-  --cn-text-dim: #73808d;
+  --cn-text-dim: #8794a1;
 }
 
 * {
@@ -48,6 +47,20 @@ a {
 img {
   max-width: 100%;
   display: block;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--cn-yellow);
+  outline-offset: 2px;
+}
+
+.cn-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 
 /* Outer Shell Container */
@@ -197,6 +210,8 @@ img {
 
 .cn-ticker-track span b { color: #fff; }
 
+.cn-ticker-bar:hover .cn-ticker-track { animation-play-state: paused; }
+
 @keyframes marquee {
   0% { transform: translateX(0); }
   100% { transform: translateX(-50%); }
@@ -310,14 +325,6 @@ img {
   margin-bottom: 12px;
 }
 
-.cn-htb-status-dot {
-  width: 7px;
-  height: 7px;
-  background: var(--htb-green);
-  border-radius: 50%;
-  box-shadow: 0 0 6px var(--htb-green);
-}
-
 .cn-htb-spec-list {
   list-style: none;
   padding: 0;
@@ -337,37 +344,6 @@ img {
   content: '✓';
   color: var(--htb-green);
   font-weight: 900;
-}
-
-/* Sidebar Index Menu */
-.cn-side-menu {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.cn-side-link {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background: linear-gradient(180deg, #2b333b 0%, #1a1f24 100%);
-  border: 1px solid #4a5663;
-  padding: 8px 12px;
-  font-family: 'Changa', sans-serif;
-  font-size: 13px;
-  font-weight: 700;
-  color: #fff;
-  transition: background 0.15s, border-color 0.15s;
-}
-
-.cn-side-link:hover {
-  background: #3a4552;
-  border-color: #fff;
-}
-
-.cn-side-num {
-  color: var(--cn-yellow);
-  font-weight: 800;
 }
 
 /* Section Titles */
@@ -502,45 +478,6 @@ img {
   transform: scale(1.03);
 }
 
-/* Cybersecurity Banner Card */
-.cn-htb-box {
-  background: linear-gradient(180deg, #131d13 0%, #0a110a 100%);
-  border: 3px solid #9fef00;
-  box-shadow: 4px 4px 0px #000;
-  padding: 20px 24px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
-}
-
-.cn-htb-info {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-
-.cn-htb-icon img {
-  width: 52px;
-  height: 52px;
-}
-
-.cn-htb-text h3 {
-  font-family: 'Changa', sans-serif;
-  font-weight: 800;
-  font-size: 19px;
-  color: #9fef00;
-  margin: 0 0 4px;
-  text-shadow: 2px 2px 0px #000;
-}
-
-.cn-htb-text p {
-  font-size: 13px;
-  color: #a3c2a3;
-  margin: 0;
-}
-
 /* Cards Grid */
 .cn-grid {
   display: grid;
@@ -591,9 +528,10 @@ img {
   text-transform: uppercase;
 }
 
-.cn-badge.dev { background: var(--cn-blue); color: #fff; }
-.cn-badge.hackathon { background: var(--cn-orange); color: #fff; }
-.cn-badge.live { background: #4caf50; color: #fff; }
+/* Badge colors chosen to pass WCAG AA (4.5:1) at this small size. */
+.cn-badge.dev { background: #0062d1; color: #fff; }
+.cn-badge.hackathon { background: var(--cn-orange); color: #000; }
+.cn-badge.live { background: #2e7d32; color: #fff; }
 
 .cn-card-body {
   padding: 12px;
@@ -711,5 +649,10 @@ img {
 @media (max-width: 640px) {
   .cn-shell { margin: 0; border: none; }
   .cn-portal-layout { padding: 16px; gap: 20px; }
-  .cn-htb-box { flex-direction: column; align-items: flex-start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .cn-ticker-track { animation: none; }
+  *, *::before, *::after { transition: none !important; }
 }
