@@ -154,14 +154,20 @@ a:focus-visible {
   text-shadow: 2px 2px 0px #000;
 }
 
-.cn-tab.blue { background: linear-gradient(180deg, #2196f3 0%, #0d47a1 100%); }
-.cn-tab.red { background: linear-gradient(180deg, #f44336 0%, #b71c1c 100%); }
-.cn-tab.teal { background: linear-gradient(180deg, #00bcd4 0%, #006064 100%); }
-.cn-tab.orange { background: linear-gradient(180deg, #ff9800 0%, #e65100 100%); }
+/* Top stops are the lightest point; each passes 4.5:1 with white text. */
+.cn-tab.blue { background: linear-gradient(180deg, #1565c0 0%, #0d3c8a 100%); }
+.cn-tab.red { background: linear-gradient(180deg, #d32f2f 0%, #8e1515 100%); }
+.cn-tab.teal { background: linear-gradient(180deg, #00838f 0%, #004d52 100%); }
+.cn-tab.orange { background: linear-gradient(180deg, #c43e00 0%, #7f2800 100%); }
 
 .cn-tab:hover {
-  filter: brightness(1.2);
+  filter: brightness(1.1);
   transform: skewX(-16deg) translateY(-2px);
+}
+
+.cn-tab:active {
+  transform: skewX(-16deg) translate(2px, 1px);
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.4);
 }
 
 /* TV Schedule Marquee Ticker */
@@ -210,7 +216,26 @@ a:focus-visible {
 
 .cn-ticker-track span b { color: #fff; }
 
-.cn-ticker-bar:hover .cn-ticker-track { animation-play-state: paused; }
+.cn-ticker-bar:hover .cn-ticker-track,
+.cn-ticker-bar.is-paused .cn-ticker-track { animation-play-state: paused; }
+
+.cn-ticker-toggle {
+  height: 100%;
+  min-width: 44px;
+  padding: 0 14px;
+  border: none;
+  border-left: 3px solid #000;
+  background: linear-gradient(180deg, #333c46 0%, #1a1e23 100%);
+  color: #fff;
+  font-family: 'Changa', sans-serif;
+  font-weight: 800;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.cn-ticker-toggle:hover { background: #3a4552; }
+.cn-ticker-toggle:active { background: #14181c; }
+.cn-ticker-toggle:focus-visible { outline: 3px solid var(--cn-yellow); outline-offset: -3px; }
 
 @keyframes marquee {
   0% { transform: translateX(0); }
@@ -371,6 +396,10 @@ a:focus-visible {
   background: linear-gradient(90deg, #5b6775 0%, transparent 100%);
 }
 
+/* Each section's rule takes its nav tab's channel color. */
+#projects .cn-section-line { background: linear-gradient(90deg, #d32f2f 0%, transparent 100%); }
+#games .cn-section-line { background: linear-gradient(90deg, #00838f 0%, transparent 100%); }
+
 /* Hero Section */
 .cn-hero-card {
   background: linear-gradient(180deg, #182026 0%, #0b0e11 100%);
@@ -435,6 +464,7 @@ a:focus-visible {
   display: inline-flex;
   align-items: center;
   gap: 7px;
+  min-height: 44px;
   background: linear-gradient(180deg, #3a4550 0%, #1e242a 100%);
   border: 2px solid #fff;
   padding: 6px 12px;
@@ -451,6 +481,13 @@ a:focus-visible {
   transform: translateY(-2px);
 }
 
+/* Pressed: the button drops onto its offset shadow. */
+.cn-btn-social:active,
+.cn-btn-action:active {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
 .cn-btn-social img {
   width: 17px;
   height: 17px;
@@ -458,7 +495,10 @@ a:focus-visible {
 
 /* Yellow Action Button */
 .cn-btn-action {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
   background: linear-gradient(180deg, #fff176 0%, #fbc02d 50%, #f57f17 100%);
   color: #000;
   font-family: 'Changa', sans-serif;
@@ -500,6 +540,11 @@ a:focus-visible {
   transform: translateY(-3px);
   border-color: #ffffff;
 }
+
+/* Flagship project (the only one with its own page) gets the full row. */
+.cn-card-feature { grid-column: 1 / -1; }
+.cn-card-feature .cn-card-title { font-size: 19px; }
+.cn-card-feature .cn-card-desc { font-size: 14.5px; }
 
 .cn-card-head {
   background: linear-gradient(180deg, #37414a 0%, #1e2429 100%);
@@ -649,10 +694,14 @@ a:focus-visible {
 @media (max-width: 640px) {
   .cn-shell { margin: 0; border: none; }
   .cn-portal-layout { padding: 16px; gap: 20px; }
+  /* All four tabs fit at 375px; wrap is the fallback for narrower screens. */
+  .cn-nav-bar { padding: 8px 10px 0; gap: 6px; flex-wrap: wrap; overflow-x: visible; }
+  .cn-tab { padding: 12px 12px; font-size: 13px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .cn-ticker-track { animation: none; }
+  .cn-ticker-toggle { display: none; }
   *, *::before, *::after { transition: none !important; }
 }

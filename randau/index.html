@@ -24,7 +24,7 @@
     --accent: #15803d; /* white text on it passes WCAG AA */
     --accent-bright: #22c55e;
     --text: #e6e9e7;
-    --text-muted: #8a938e;
+    --text-muted: #9ca59f; /* passes 4.5:1 on --surface too */
     --border: #333b37;
     --white: #ffffff;
   }
@@ -65,6 +65,9 @@
   }
 
   .nav a.cta-small {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     background: var(--accent);
     color: var(--white);
     padding: 8px 18px;
@@ -73,6 +76,8 @@
     font-weight: 600;
     font-size: 14px;
   }
+
+  .nav a.cta-small:hover { background: #166534; }
 
   .hero {
     max-width: 1080px;
@@ -146,6 +151,12 @@
     border: 1px solid var(--border);
   }
 
+  .cta-secondary:hover { border-color: var(--text-muted); background: var(--surface); }
+
+  .cta-primary:active,
+  .cta-secondary:active,
+  .nav a.cta-small:active { transform: translateY(1px); filter: brightness(0.9); }
+
   .note {
     margin-top: 14px;
     font-size: 13px;
@@ -168,7 +179,7 @@
     padding: 24px;
   }
 
-  .feature-card h3 {
+  .feature-card h2 {
     margin: 0 0 8px;
     font-size: 16px;
   }
@@ -192,12 +203,13 @@
 
   <nav class="nav">
     <div class="nav-brand">
-      <img src="assets/icon.png" alt="Randau icon" />
+      <img src="assets/icon.png" alt="" />
       Randau
     </div>
-    <a class="cta-small" href="#download">Get the app</a>
+    <a class="cta-small" href="#download">Download APK</a>
   </nav>
 
+  <main>
   <section class="hero">
     <div class="hero-copy">
       <img src="assets/icon.png" alt="Randau app icon" />
@@ -211,28 +223,29 @@
         <a class="cta-primary" href="https://github.com/AlanIsam/message-app/releases/download/v0.0.1-beta/randau.v0.0.1-beta.apk" download="Randau.apk">Download for Android</a>
         <a class="cta-secondary" href="#features">See what it does</a>
       </div>
-      <p class="note">Free. No ads. Your messages stay yours.</p>
+      <p class="note">Free. No ads.</p>
     </div>
   </section>
 
   <section class="features" id="features">
     <div class="feature-card">
-      <h3>Realtime messaging</h3>
+      <h2>Realtime messaging</h2>
       <p>Messages arrive instantly. No refreshing, no waiting.</p>
     </div>
     <div class="feature-card">
-      <h3>Groups &amp; DMs</h3>
+      <h2>Groups &amp; DMs</h2>
       <p>Start a one-on-one chat or spin up a group in seconds.</p>
     </div>
     <div class="feature-card">
-      <h3>Online status &amp; typing</h3>
+      <h2>Online status &amp; typing</h2>
       <p>See who's around and know when they're replying.</p>
     </div>
     <div class="feature-card">
-      <h3>Push notifications</h3>
+      <h2>Push notifications</h2>
       <p>Never miss a message, even when the app is closed.</p>
     </div>
   </section>
+  </main>
 
   <footer>
     &copy; 2026 Randau. Built with Expo &amp; Supabase.

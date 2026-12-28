@@ -1,3 +1,12 @@
+// Pause control for the ticker (WCAG 2.2.2: motion over 5s needs one).
+const tickerBar = document.querySelector('.cn-ticker-bar');
+const tickerToggle = document.querySelector('.cn-ticker-toggle');
+tickerToggle.addEventListener('click', () => {
+  const paused = tickerBar.classList.toggle('is-paused');
+  tickerToggle.textContent = paused ? 'PLAY' : 'PAUSE';
+  tickerToggle.setAttribute('aria-label', paused ? 'Play ticker' : 'Pause ticker');
+});
+
 // The static text in #element stays when motion is reduced or typed.js fails to load.
 if (window.Typed && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   new Typed('#element', {
