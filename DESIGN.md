@@ -11,7 +11,7 @@ Design Read: personal portfolio for recruiters, game-jam peers and security folk
 
 The site reads as a 2000s cartoon-channel web portal: a bevelled metal shell, skewed channel tabs, a scrolling TV schedule and chunky offset shadows. It fits a game developer's portfolio and stands apart from the standard developer-portfolio template.
 
-Owner decision pending: the style is an open homage to Cartoon Network's 2000s website (the `styles.css` header names it, and the black/white two-letter logo boxes echo CN's checkerboard mark). antislop rule R-30 asks the owner to confirm keeping it.
+Owner decision (2026-12-28): keep. The style is an open homage to Cartoon Network's 2000s website (the `styles.css` header names it, and the black/white two-letter logo boxes echo CN's checkerboard mark). The owner reviewed this under antislop rule R-30 and chose to keep it as the site's identity.
 
 ## Palette
 
