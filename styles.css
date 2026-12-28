@@ -636,6 +636,9 @@ a:focus-visible {
 
 .cn-game-card:hover .cn-game-thumb img { transform: scale(1.05); }
 
+/* For covers taller than 16:9 whose title sits at the bottom. */
+.cn-game-thumb img.cn-thumb-bottom { object-position: center bottom; }
+
 .cn-game-tag {
   position: absolute;
   top: 6px; left: 6px;
